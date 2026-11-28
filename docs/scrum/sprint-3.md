@@ -12,26 +12,54 @@ and a first eye-tracking prototype, with tests, monitoring and documentation for
 Selected items are the issues with the `sprint-3` label. Board:
 [Chess Habits backlog](https://github.com/users/javocruz/projects/1) (Sprint field = 3).
 
+Status on 28 Nov. Live: https://polite-mud-0c720f303.6.azurestaticapps.net
+
 | Item | Issue | Owner | PR | Status |
 |---|---|---|---|---|
-| Charts on every card and five more clock habits | #38 | Christoph | #36 | In review |
-| Your plan: habits ranked by what they cost | #39 | Christoph | #36 | In review |
-| Where you look: eye tracking prototype | #40 | Christoph | #37, #47 | In review |
-| Deep analysis with Stockfish in the browser | #41 | Christoph | #47 | In review |
-| Browser test for the Your plan page | #42 | Laura | | To do |
-| Security review of the deep-analysis upload endpoint | #43 | Zaid | | To do |
-| Dashboard panel for deep-analysis uploads | #44 | Nika | | To do |
-| Release v0.2.0 with changelog and new screenshots | #45 | Xander | | To do |
-| Sprint 3 notes and demo script update | #46 | Javi | | To do |
-| Browser tests with Playwright (carried over from Sprint 2) | #18 | Laura | #32 | In review |
-| Tag `submission` on `main` before 1 Dec 23:59 | | Xander | | To do |
+| Charts on every card and five more clock habits | #38 | Christoph | #36 | Done (merged 24 Nov) |
+| Your plan: habits ranked by what they cost | #39 | Christoph | #36 | Done (merged 24 Nov) |
+| Where you look: eye tracking prototype | #40 | Christoph | #37, #47 | Done (merged 24 Nov) |
+| Deep analysis with Stockfish in the browser | #41 | Christoph | #47 | Done (merged 24 Nov) |
+| Browser test for the Your plan page | #42 | Laura | #52 | Done (merged 28 Nov; written by Christoph, reviewed by Laura) |
+| Security review of the deep-analysis upload endpoint | #43 | Zaid | #50 | Done (merged 28 Nov): fixed a 500 when the same game is uploaded twice |
+| Dashboard panel for deep-analysis uploads | #44 | Nika | #51 | Done (merged 28 Nov) |
+| Release v0.2.0 with changelog and new screenshots | #45 | Xander | #53 | In review: approved, CI green, waiting to be merged |
+| Sprint 3 notes and demo script update | #46 | Javi | this PR | In review |
+| Browser tests with Playwright (carried over from Sprint 2) | #18 | Laura | #32 | Done (merged 24 Nov) |
+| Tag `submission` on `main` before 1 Dec 23:59 | | Xander | | To do: after #53 and this PR are merged |
 
 Small items (#42–#46) are sized at one to two hours and due Thursday 26 Nov, so the large
 feature PRs do not hold the sprint up.
 
 ## Retrospective
 
-_To fill in at the end of the sprint._
+_Draft of 28 Nov, written from the PRs and pipeline runs. The team confirms or changes it before
+the `submission` tag._
 
-Agreement carried over from Sprint 2: every member owns at least one item per sprint, and large
-PRs come with a review guide so the reviewer can check them in under an hour.
+**What went well**
+
+- The three feature PRs (#36, #37, #47) and the carried-over Playwright tests (#32) were merged on
+  24 Nov, before the sprint started, each with a review guide, so the reviewer could check them
+  in one sitting and the sprint was free for the small items.
+- Every small item got a PR from a branch in this repository, so CI ran from the first push, as
+  agreed in the Sprint 2 retrospective. Every deploy on `main` this sprint was green.
+- The security review (#43) found a real bug: uploading the same game twice in one request
+  returned a 500. It is fixed and covered by a regression test.
+- Every PR was approved by another member before it was merged.
+
+**What did not go well**
+
+- The small items were due Thursday 26 Nov, but #43, #44 and #42 were merged on 28 Nov and #45
+  and #46 are still open, so the sprint end got crowded.
+- The browser test for the Your plan page (#42) was owned by Laura but written by Christoph, so
+  the split of work is still uneven.
+- The board was not updated while items moved: the Sprint field had no "Sprint 3" option until
+  28 Nov, and some finished Sprint 2 items still showed "In review".
+
+**Agreements for the next sprint**
+
+- Whoever closes an item moves it on the board in the same step, and the Scrum Master checks the
+  board at the start of each meeting.
+- An owner who cannot meet a due date says so in the issue a day before, so someone can pair on it
+  instead of taking it over.
+- Tag a release candidate two days before a deadline, so the last day is only for the final tag.

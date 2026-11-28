@@ -1,4 +1,4 @@
-# Sprint Review demo (25–26 Nov 2026)
+# Sprint Review demo (Sprint 3)
 
 10 minutes of demo plus 5 minutes of questions. Every member presents the part they built and
 must be able to explain it. **This is a proposal: the team confirms the split and the timings in
@@ -13,26 +13,29 @@ sprint plan and the main retrospective agreement.
 
 | Time | Part | Presenter | What to show |
 |---|---|---|---|
-| 0:00 | Sprint Goal and the live PR | Laura (PO) | Sprint Goal from [sprint-2.md](sprint-2.md), what got done. Merge the live PR (below) now, so the deploy finishes during the demo. |
-| 1:00 | The product, live | Christoph | The demo story (below) on the public URL. |
-| 4:00 | The pipeline | Zaid | The live PR's run: lint, tests with coverage, security scans, image build, compose smoke test, deploy, health check. |
-| 6:00 | Tests | Laura | The Playwright test clicking through the main story in CI. |
-| 6:30 | Monitoring and reliability | Nika | The Workbook (request count, error rate, latency), the SLO query, and partial failure: stop the games app, findings stay readable. |
-| 8:30 | Releases | Xander | Release tags, the changelog and the GitHub Release for the sprint. |
-| 9:00 | Scrum | Javi | The board, the roles per sprint, the main retrospective agreement and the plan after the course. |
-| 9:45 | The live PR is in production | Laura | Reload the site and show the change. |
+| 0:00 | Sprint Goal and the live PR | Zaid (PO) | Sprint Goal from [sprint-3.md](sprint-3.md), what got done. Merge the live PR (below) now, so the deploy finishes during the demo. |
+| 1:00 | The product, live | Christoph | The demo story (below) on the public URL: Your plan, deep analysis, Where you look. |
+| 4:30 | Tests | Laura | The Playwright tests in CI: the main story and the Your plan page (#42). |
+| 5:15 | Security and the pipeline | Zaid | The live PR's run (lint, tests with coverage, CodeQL and Bandit, image build, compose smoke test, deploy, health check) and the deep-analysis security review (#43): the duplicate-game bug and its fix. |
+| 6:45 | Monitoring and reliability | Nika | The Workbook (request count, error rate, latency), the new deep-analysis panel (#44), the SLO query, and partial failure: stop the games app, findings stay readable. |
+| 8:15 | Releases | Xander | `v0.2.0`: the tag, the changelog and the GitHub Release (#45). |
+| 8:45 | Scrum | Javi | The board with the Sprint field, the roles per sprint, the main retrospective agreement and the plan after the course. |
+| 9:45 | The live PR is in production | Zaid | Reload the site and show the change. |
 
 ## The demo story
 
 1. **Home page**: the tracked accounts as tiles.
-2. **Import**: open an account that was imported the day before and press *Import from
-   chess.com*; only the current month is fetched, so it finishes in seconds.
-3. **Habit tile**: open the clock profile tile; the page shows the finding, its interval and the
-   label (Finding / No clear effect / Not enough data).
-4. **Adopt a rule**: adopt the suggested clock checkpoint on that page.
-5. **Rule card**: back on the overview, the new rule tile shows whether it is being kept.
-6. **Grandmaster comparison**: *Compare with a grandmaster*, pick the one imported before the
-   review (e.g. Hikaru), and show the differences marked "clearly different".
+2. **Habit tiles with charts**: open an account imported before the review; every card now has a
+   chart, including the five new clock habits.
+3. **Your plan**: open *Your plan* (`#/players/<id>/plan`): habits ranked by what they cost, the
+   top one with its suggested rule. Press *Adopt this rule*; it shows *Tracking*.
+4. **Deep analysis**: open *Deep analysis* on the player page. Stockfish runs in the browser (no
+   new container), and the critical moments, how games end and opening autopilot cards fill in.
+   Run it on the demo account before the review, so only a few new games are analysed live.
+5. **Where you look**: open *Where you look*, allow the webcam and show the eye-tracking
+   prototype on one of the player's missed positions. Everything stays in the browser.
+6. **Grandmaster comparison**: *Compare with a grandmaster* (e.g. Hikaru) for the differences
+   marked "clearly different".
 
 ## The live PR
 
@@ -44,7 +47,8 @@ infrastructure. A deploy takes a few minutes, so it is merged at the start and s
 
 - [ ] Rehearsal with the whole team; every presenter can explain their part without notes.
 - [ ] The day before: import the demo account and the grandmaster on the live site, so the demo
-      does not depend on chess.com.
+      does not depend on chess.com, and run the deep analysis on the demo account once.
+- [ ] Check the webcam works in the browser used for the demo (Where you look).
 - [ ] The live PR is open, approved and CI green.
 - [ ] 5 minutes before: open the site and run an analysis to wake up both services (scale to zero
       means the first request takes 30–90 s).
@@ -58,4 +62,5 @@ infrastructure. A deploy takes a few minutes, so it is merged at the start and s
 | A service is still starting | Say so (the UI shows the "waking up" banner), carry on with the next part and come back. |
 | chess.com is down | Skip the import step; all data shown is already stored. |
 | The deploy of the live PR is slow or fails | Show the run as it is and the last successful deploy; explain the health-check gate. |
+| The webcam does not work | Skip Where you look and show its page with the explanation; it is a prototype. |
 | Azure is down | Fallback screenshots, then the same story on `docker compose up` locally. |
