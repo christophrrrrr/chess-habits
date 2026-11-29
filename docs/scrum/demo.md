@@ -53,7 +53,7 @@ infrastructure. A deploy takes a few minutes, so it is merged at the start and s
 - [ ] 5 minutes before: open the site and run an analysis to wake up both services (scale to zero
       means the first request takes 30–90 s).
 - [ ] Tabs open: live site, the GitHub Actions run list, the Workbook, the board.
-- [ ] Fallback screenshots of every step in `docs/scrum/demo/` (taken after the first deployment).
+- [ ] Fallback screenshots open: [`docs/screenshots/`](../screenshots/) (home, habit tiles and page, Your plan, critical moments, grandmaster comparison, monitoring).
 
 ## If something breaks
 
