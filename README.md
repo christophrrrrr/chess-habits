@@ -140,7 +140,8 @@ cd ui && npm ci && npm run test:coverage
 ```
 
 CI ([ci.yml](.github/workflows/ci.yml)) runs lint, format checks, tests with a 70% coverage gate,
-dependency audits, image builds and a full `docker compose` smoke test on every pull request.
+dependency audits, image builds and a full `docker compose` smoke test on every pull request
+and every push to a branch.
 
 ## Deploy
 
