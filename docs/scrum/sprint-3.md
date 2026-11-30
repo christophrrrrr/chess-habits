@@ -12,7 +12,7 @@ and a first eye-tracking prototype, with tests, monitoring and documentation for
 Selected items are the issues with the `sprint-3` label. Board:
 [Chess Habits backlog](https://github.com/users/javocruz/projects/1) (Sprint field = 3).
 
-Status on 29 Nov. Live: https://polite-mud-0c720f303.6.azurestaticapps.net
+Status on 30 Nov. Live: https://polite-mud-0c720f303.6.azurestaticapps.net
 
 | Item | Issue | Owner | PR | Status |
 |---|---|---|---|---|
@@ -23,11 +23,11 @@ Status on 29 Nov. Live: https://polite-mud-0c720f303.6.azurestaticapps.net
 | Browser test for the Your plan page | #42 | Laura | #52 | Done (merged 28 Nov; written by Christoph, reviewed by Laura) |
 | Security review of the deep-analysis upload endpoint | #43 | Zaid | #50 | Done (merged 28 Nov): fixed a 500 when the same game is uploaded twice |
 | Dashboard panel for deep-analysis uploads | #44 | Nika | #51 | Done (merged 28 Nov) |
-| Release v0.2.0 with changelog and new screenshots | #45 | Xander | #53 | Done (merged 28 Nov); tag `v0.2.0` and GitHub Release to do |
+| Release v0.2.0 with changelog and new screenshots | #45 | Xander | #53 | Done (merged 28 Nov); tag `v0.2.0` and GitHub Release created by Christoph on 30 Nov |
 | Sprint 3 notes and demo script update | #46 | Javi | #54 | Done (merged 28 Nov) |
 | Browser tests with Playwright (carried over from Sprint 2) | #18 | Laura | #32 | Done (merged 24 Nov) |
-| Fixes from a pre-submission check against the assignment: CodeQL alerts, version 0.2.0, security findings log | | Christoph | #55 | In review (reviewer: Laura) |
-| Tag `submission` on `main` before 1 Dec 23:59 | | Xander | | To do: after #55 is merged |
+| Fixes from a pre-submission check against the assignment: CodeQL alerts, version 0.2.0, security findings log | | Christoph | #55 | Released as `v0.2.1` |
+| Tag `submission` on `main` before 1 Dec 23:59 | | Xander | | Moved by Christoph to the `v0.2.1` merge |
 
 Small items (#42–#46) are sized at one to two hours and due Thursday 26 Nov, so the large
 feature PRs do not hold the sprint up.

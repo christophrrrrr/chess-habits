@@ -1,6 +1,6 @@
 [project]
 name = "chess-habits-games"
-version = "0.2.0"
+version = "0.2.1"
 description = "Chess Habits games service: tracked chess accounts and game import"
 requires-python = ">=3.12"
 

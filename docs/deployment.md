@@ -106,9 +106,11 @@ the history that the team, the graders and users can refer to.
 |---|---|---|
 | `vMAJOR.MINOR.PATCH` | the last merge of a sprint; one minor version per sprint while below 1.0 | `v0.1.0` = end of Sprint 1, `v0.2.0` = end of Sprint 2 |
 | `vMAJOR.MINOR.PATCH` with a higher patch | a fix shipped between two sprint releases | `v0.1.1` |
-| `submission` | the final graded commit on `main` (deadline 24 Nov, 23:59) | `submission` |
+| `submission` | the final graded commit on `main` (deadline 1 Dec 2026, 23:59) | `submission` |
 
 Tags are annotated, never moved and never deleted, and they point at a merge commit on `main`.
+The one exception is `submission`: it was first set on 24 Nov, the original deadline. When the
+deadline moved to 1 Dec it was moved to the last merge before the new deadline.
 The [CHANGELOG](../CHANGELOG.md) lists what each version contains.
 
 ### Cutting a release
@@ -135,7 +137,7 @@ Needs write access to the repository. With version `0.2.0` as the example:
 4. At the deadline, tag the last commit on `main` that should be graded, the same way:
    `git tag -a submission -m "Graded version" <SHA>` and `git push origin submission`.
 
-`v0.1.0` was cut after Sprint 1 on the merge of #16 (`fee3dbd`).
+`v0.1.0` was cut after Sprint 1 on the merge of #16 (`fee3dbd`). `v0.2.0` (Sprints 2 and 3) on the merge of #53 (`feb5f14`), `v0.2.1` on the merge of #55.
 
 ## Known limitations (to revisit)
 
