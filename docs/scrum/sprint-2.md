@@ -30,8 +30,8 @@ demo story, who presents what and the fallback plan go in `demo.md` (#21).
 
 ## Retrospective
 
-_Draft of 23 Nov, written from the PRs and pipeline runs. The team confirms or changes it before
-the `submission` tag._
+_Written on 23 Nov from the PRs and pipeline runs, shared with the whole team in the group chat on
+30 Nov, and adopted without changes._
 
 **What went well**
 

@@ -39,8 +39,8 @@ them; the retrospective below comes back to it.
 
 ## Retrospective
 
-_Draft of 28 Nov, written from the PRs and pipeline runs. The team confirms or changes it before
-the `submission` tag._
+_Written on 28 Nov from the PRs and pipeline runs, shared with the whole team in the group chat on
+30 Nov, and adopted without changes._
 
 **What went well**
 
@@ -72,3 +72,23 @@ the `submission` tag._
   instead of taking it over.
 - Tag a release candidate two days before a deadline, so the last day is only for the final tag.
 - No PR without an issue on the board first, including the large ones.
+
+## Next sprint plan
+
+Sprint 4 (after the course, two weeks). **Product Owner:** Javi · **Scrum Master:** Zaid
+(neither has had the role yet).
+
+**Sprint Goal:** players train on their own mistakes, can come from Lichess too, and the system
+is safer to run: drills from missed positions, Lichess import, one database user per service and
+deploys without downtime.
+
+| Item | Issue | Owner |
+|---|---|---|
+| Drills from your own missed positions | #57 | Christoph |
+| Import games from Lichess | #58 | Laura, Xander |
+| One database user per service instead of the SQL admin login | #59 | Zaid |
+| Zero-downtime deploys | #60 | Nika |
+
+Each issue has its acceptance criteria and the `next-sprint` label. The main agreement from this
+retrospective applies from day one: no PR without an issue on the board first.
+

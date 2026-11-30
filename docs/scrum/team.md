@@ -10,6 +10,7 @@ Group 3. Product Owner and Scrum Master rotate every sprint; everyone else is a 
 | 1 (11–18 Nov) | Christoph | Javi | Nika, Laura, Zaid, Xander, Christoph |
 | 2 (19–24 Nov) | Laura | Nika | Christoph, Javi, Zaid, Xander |
 | 3 (25 Nov–1 Dec) | Zaid | Xander | Christoph, Javi, Laura, Nika |
+| 4 (planned, after the course) | Javi | Zaid | Christoph, Laura, Nika, Xander |
 
 ## Members
 
