@@ -7,6 +7,27 @@ the project is below 1.0. How releases are cut: [docs/deployment.md](docs/deploy
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-11-30
+
+Fixes from a check of the repository against the assignment before the deadline (#55).
+
+### Fixed
+
+- The chess.com client checks the username and the month again right before they become part
+  of a request URL (CodeQL `py/partial-ssrf`); both CodeQL alerts are dismissed with the
+  reason recorded in `docs/security.md`.
+
+### Added
+
+- `docs/security.md`: a table of every scan finding so far and what was done about it.
+- `AI_USAGE.md`: the rows that were missing for #7, #11 and #13.
+
+### Changed
+
+- Version numbers in the UI and both services match the release (they still said 0.1.0).
+- Sprint 3 notes: final statuses, and a note that the feature issues were written after
+  their pull requests.
+
 ## [0.2.0] - 2026-11-28
 
 Sprints 2 and 3, released together. Chess Habits is live on Azure, deployed by the pipeline
@@ -102,6 +123,7 @@ not yet deployed to Azure.
   "servers are waking up" banner after 4 s, and the insights service waits up to 60 s for the
   games service (configurable through `GAMES_SERVICE_TIMEOUT_SECONDS`) (#7).
 
-[Unreleased]: https://github.com/christophrrrrr/chess-habits/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/christophrrrrr/chess-habits/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/christophrrrrr/chess-habits/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/christophrrrrr/chess-habits/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/christophrrrrr/chess-habits/releases/tag/v0.1.0

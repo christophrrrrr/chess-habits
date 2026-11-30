@@ -8,7 +8,7 @@
 //     workspace (where request logs, dashboard queries and the SLO query run).
 //   - the monitoring dashboard: an Azure Workbook on that workspace (workbook.bicep).
 //
-// Deploy: .github/workflows/infra.yml (manual) or infra/deploy.sh.
+// Deploy: .github/workflows/infra.yml (run by hand from the Actions tab).
 
 @description('Name prefix, e.g. sdd-3a-g3. Every resource name starts with it.')
 param prefix string
