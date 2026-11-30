@@ -73,6 +73,8 @@ _Written on 28 Nov from the PRs and pipeline runs, shared with the whole team in
 - Tag a release candidate two days before a deadline, so the last day is only for the final tag.
 - No PR without an issue on the board first, including the large ones.
 
+What went well and badly across all four sprints, and why: [process-review.md](process-review.md).
+
 ## Next sprint plan
 
 Sprint 4 (after the course, two weeks). **Product Owner:** Javi · **Scrum Master:** Zaid
