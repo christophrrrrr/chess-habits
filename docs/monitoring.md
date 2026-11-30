@@ -55,6 +55,16 @@ deployment):
 ![Response time p50 / p95](screenshots/monitoring-latency.png)
 ![SLO and error budget](screenshots/monitoring-slo.png)
 
+The whole Workbook on 30 Nov 2026, last 7 days, including the deep-analysis panel (#44):
+
+- About 2,900 API requests, 0 errors (5xx).
+- SLO 100% against the 99% target, so the whole error budget is left.
+- The peak on 28 Nov is a deep analysis of one account on the live site: about 2,260 uploads and
+  status polls to `/game-analyses`, all 2xx. p95 rose to about 4.9 s while the services woke up
+  from scale to zero.
+
+![The whole Workbook, last 7 days](screenshots/monitoring-7-days.png)
+
 ## Dashboard queries
 
 The same queries for the Logs page. They need the `ChessHabitsRequests` function above.

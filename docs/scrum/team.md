@@ -10,6 +10,7 @@ Group 3. Product Owner and Scrum Master rotate every sprint; everyone else is a 
 | 1 (11–18 Nov) | Christoph | Javi | Nika, Laura, Zaid, Xander, Christoph |
 | 2 (19–24 Nov) | Laura | Nika | Christoph, Javi, Zaid, Xander |
 | 3 (25 Nov–1 Dec) | Zaid | Xander | Christoph, Javi, Laura, Nika |
+| 4 (planned, after the course) | Javi | Zaid | Christoph, Laura, Nika, Xander |
 
 ## Members
 
@@ -18,7 +19,7 @@ Group 3. Product Owner and Scrum Master rotate every sprint; everyone else is a 
 | Christoph Rintz | [@christophrrrrr](https://github.com/christophrrrrr) | Product Owner. Wrote the vision and the first version of the code: both services, UI, pipeline, infrastructure, analyses (PRs #1–#14) | Grandmaster comparison, analyses and statistics |
 | Javi | [@javocruz](https://github.com/javocruz) | Scrum Master. Reviewed and merged PRs #1–#14 and unblocked the integration of the stack | Product Backlog board, sprint notes, retrospectives, Sprint Review demo script |
 | Nika | [@nika140906](https://github.com/nika140906) | Developer | Monitoring: KQL queries and the Azure Workbook dashboard |
-| Laura | [@Palee222](https://github.com/Palee222) | Developer | End-to-end browser tests (Playwright) |
+| Laura | [@Palee222](https://github.com/Palee222) | Developer | End-to-end browser tests (Playwright); her commits show the git name "Martin" |
 | Zaid | [@zaid-ju](https://github.com/zaid-ju) | Developer | Security scans in CI (CodeQL, Bandit) |
 | Xander | [@xanman04](https://github.com/xanman04) | Developer | Release tags, changelog, README screenshots |
 

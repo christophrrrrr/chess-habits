@@ -2,7 +2,7 @@
 
 Summary of the group assignment *"Plan, Build, Ship and Operate a Product as a Scrum Team on Azure"*. The official PDF is the source of truth; this is a working checklist.
 
-- **Deadline:** 2026-11-24 23:59 (code and docs). Graded version = commit tagged `submission` on `main`.
+- **Deadline:** 2026-12-01 23:59 (code and docs), moved by the professor from 2026-11-24. Graded version = commit tagged `submission` on `main`.
 - **Sprint Reviews:** 25–26 Nov 2026, in class.
 - **Weight:** 15% of the course grade.
 

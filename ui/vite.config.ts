@@ -11,6 +11,8 @@ export default defineConfig({
     coverage: {
       include: ['src/**/*.{ts,tsx}'],
       exclude: ['src/main.tsx', 'src/test/**', 'src/**/*.test.{ts,tsx}'],
+      // Same gate as the services (line coverage): CI fails below 70%.
+      thresholds: { lines: 70, statements: 70 },
     },
   },
 })
