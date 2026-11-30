@@ -2,24 +2,39 @@
 
 Each record: context, decision, alternatives considered, consequences.
 
-## 1. Split into a `games` and an `insights` service
+## 1. Two services (`games`, `insights`) in Python and FastAPI, layered inside, React static UI
 
 **Context.** The assignment requires exactly two backend services, each with its own database,
-talking over HTTP. Chess Habits has two very different kinds of work: getting and storing games
-(stable, append-only, depends on chess.com), and analysing them (changes constantly as research
-adds analyses, recomputable from the games).
+talking over HTTP, a static UI, and leaves the language, framework, frontend and the structure
+inside each service to us. Chess Habits has two very different kinds of work: getting and
+storing games (stable, append-only, depends on chess.com), and analysing them (changes
+constantly as research adds analyses, recomputable from the games). The analyses are statistics
+(proportions, confidence intervals, regressions).
 
-**Decision.** `games` owns tracked accounts (the CRUD entity) and imported games. `insights`
-owns analysis runs and findings, and reads games from `games` over HTTP.
+**Decision.**
+- **Split:** `games` owns tracked accounts (the CRUD entity) and imported games. `insights` owns
+  analysis runs and findings, and reads games from `games` over HTTP.
+- **Language and framework:** Python 3.12 with FastAPI for both services, so the analyses can use
+  numpy and both services share one toolchain (ruff, pytest, pip-audit, Bandit).
+  FastAPI gives typed request/response models (Pydantic) and the OpenAPI docs for free.
+- **Structure inside each service: layered.** `routes.py` (HTTP only) → domain logic
+  (`importer.py` in `games`; `runner.py` and the `analysis/` package in `insights`) → `models.py`
+  and `db.py` (SQLAlchemy). Outside calls sit in their own client module (`chesscom.py`,
+  `games_client.py`), so tests replace them with stubs.
+- **Frontend:** React with TypeScript, built by Vite to static files for Azure Static Web Apps.
 
 **Alternatives.** *Players + analysis* (analysis service also imports): mixes the external
 dependency with the fast-changing part. *Split by platform* (chess.com / Lichess): duplicates
-logic, no real independence.
+logic, no real independence. *Node.js/Express:* one language with the UI, but a weaker
+statistics ecosystem. *Hexagonal structure:* ports and adapters for every dependency would be
+more ceremony than two small services need; the client modules give the one seam we test across.
+*Plain HTML/JS UI:* fine for forms, but the UI has many charts and pages per finding.
 
 **Consequences.** Analyses can be added, rerun or thrown away without touching imported data.
 Partial failure is natural: without `insights`, import and browsing still work; without
 `games`, stored findings still show. Cost: `insights` pulls all games over HTTP per run
 (paged, 500 per page), which is fine for thousands of games but will need incremental runs later.
+Two languages in the repo (Python, TypeScript) means two CI jobs and two dependency audits.
 
 ## 2. Azure SQL serverless with SQLAlchemy, Alembic and pymssql
 

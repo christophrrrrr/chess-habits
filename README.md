@@ -140,7 +140,8 @@ cd ui && npm ci && npm run test:coverage
 ```
 
 CI ([ci.yml](.github/workflows/ci.yml)) runs lint, format checks, tests with a 70% coverage gate,
-dependency audits, image builds and a full `docker compose` smoke test on every pull request.
+dependency audits, image builds and a full `docker compose` smoke test on every pull request
+and every push to a branch.
 
 ## Deploy
 
@@ -162,7 +163,7 @@ Reproduce the Azure setup: [docs/deployment.md](docs/deployment.md).
 | [docs/definitions.md](docs/definitions.md) | Every metric and statistical rule the analyses use |
 | [docs/deployment.md](docs/deployment.md) | Azure resources, secrets, pipeline, rollback |
 | [docs/monitoring.md](docs/monitoring.md) | Logs, dashboard queries, SLO |
-| [docs/scrum/](docs/scrum/) | Team and roles, Definition of Done, sprint notes |
+| [docs/scrum/](docs/scrum/) | Team and roles, Definition of Done, sprint notes, [process review](docs/scrum/process-review.md) |
 | [docs/research/](docs/research/) | Research notes on candidate analyses |
 | [AI_USAGE.md](AI_USAGE.md) | Log of AI-assisted work |
 | [AGENTS.md](AGENTS.md) | Guide for AI coding agents working in this repo |

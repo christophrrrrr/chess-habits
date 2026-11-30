@@ -1,9 +1,11 @@
 name: CI
 
-# Runs on every pull request (and every push to a PR branch). On pushes to main it runs as
-# the first stage of deploy.yml, so main is never deployed without passing CI.
+# Runs on every pull request and on every push to a branch other than main. On pushes to main it
+# runs as the first stage of deploy.yml, so main is never deployed without passing CI.
 on:
   pull_request:
+  push:
+    branches-ignore: [main]
   workflow_call:
 
 permissions:

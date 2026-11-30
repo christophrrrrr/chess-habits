@@ -19,60 +19,60 @@ Summary of the group assignment *"Plan, Build, Ship and Operate a Product as a S
 
 ## Scrum
 
-- [ ] Product Owner and Scrum Master rotate each sprint; record who held which role.
-- [ ] Backlog in **GitHub Projects**: user stories with acceptance criteria.
-- [ ] `docs/scrum/sprint-N.md` per sprint: Sprint Goal, items selected, done / not done, retrospective agreements.
-- [ ] `docs/scrum/definition-of-done.md`: at least merged via reviewed PR, CI green, deployed.
-- [ ] Every change through a PR approved by another member. Branch protection on `main`.
+- [x] Product Owner and Scrum Master rotate each sprint; record who held which role.
+- [x] Backlog in **GitHub Projects**: user stories with acceptance criteria. Board: [Chess Habits backlog](https://github.com/users/javocruz/projects/1) (on Javi's account, see [process-review.md](scrum/process-review.md)).
+- [x] `docs/scrum/sprint-N.md` per sprint: Sprint Goal, items selected, done / not done, retrospective agreements.
+- [x] `docs/scrum/definition-of-done.md`: at least merged via reviewed PR, CI green, deployed.
+- [x] Every change through a PR approved by another member. Branch protection on `main`.
 
 ## Product
 
-- [ ] Web app with a static UI on **Azure Static Web Apps**.
-- [ ] At least **one persisted entity with full CRUD**.
-- [ ] At least **one feature beyond CRUD**.
-- [ ] Backend: Python (Flask/FastAPI) or Node.js (Express). Frontend: static files (plain HTML/JS or React/Vue built to static).
-- [ ] **Exactly two services**, each in its own container with its **own database**, talking over HTTP. The UI calls them from the browser; CORS restricted to the UI's origin.
-- [ ] One Dockerfile per container: no `COPY . .`, no secrets in the image, pinned dependencies, non-root user.
-- [ ] `docker-compose.yml` brings the whole system up from a clean clone (SQL Server in compose locally).
-- [ ] Schema via **versioned migration files applied on startup**.
-- [ ] `GET /health` on every service; one log line per request to stdout (method, path, status, duration).
-- [ ] **No secrets in the repo.** A leaked credential that was never revoked caps the grade at 40/100.
-- [ ] Paid APIs (if any): key as a GitHub secret, cost kept low (cache, rate limit).
+- [x] Web app with a static UI on **Azure Static Web Apps**.
+- [x] At least **one persisted entity with full CRUD**.
+- [x] At least **one feature beyond CRUD**.
+- [x] Backend: Python (Flask/FastAPI) or Node.js (Express). Frontend: static files (plain HTML/JS or React/Vue built to static).
+- [x] **Exactly two services**, each in its own container with its **own database**, talking over HTTP. The UI calls them from the browser; CORS restricted to the UI's origin.
+- [x] One Dockerfile per container: no `COPY . .`, no secrets in the image, pinned dependencies, non-root user.
+- [x] `docker-compose.yml` brings the whole system up from a clean clone (SQL Server in compose locally).
+- [x] Schema via **versioned migration files applied on startup**.
+- [x] `GET /health` on every service; one log line per request to stdout (method, path, status, duration).
+- [x] **No secrets in the repo.** A leaked credential that was never revoked caps the grade at 40/100.
+- [x] Paid APIs (if any): key as a GitHub secret, cost kept low (cache, rate limit). None used: the chess.com API is free and public.
 
 **Out of scope:** always-on compute, Kubernetes, message brokers, other databases, a third container, auth beyond a simple mechanism (optional API key or hard-coded demo user), payments.
 
 ## Azure
 
-- [ ] Use the group's existing resource group `rg-sdd-<class>-g<N>`. Never create resource groups.
-- [ ] At most **2 Container Apps** (Consumption plan, scale to zero, max 1 replica), **2 serverless Azure SQL databases** (auto-pause), **1 Static Web App** (`<prefix>-ui`).
-- [ ] Resource names start with `sdd-<class>-g<N>` (e.g. `sdd-3a-g3-api`, `sdd-3a-g3-api-db`).
-- [ ] Images in **GitHub Container Registry**.
-- [ ] Pipeline signs in as the **group's managed identity** `sdd-<class>-g<N>-github` (OIDC; created by the professor).
-- [ ] Config only through environment variables and secrets; nothing changed manually after setup.
-- [ ] Initial setup scripted (Azure CLI) or IaC (Bicep/Terraform; IaC earns credit).
-- [ ] CI never touches the Azure database.
-- [ ] No other Azure services, no other cloud, no Render/Vercel/Railway/Heroku.
+- [x] Use the group's existing resource group `rg-sdd-<class>-g<N>`. Never create resource groups.
+- [x] At most **2 Container Apps** (Consumption plan, scale to zero, max 1 replica), **2 serverless Azure SQL databases** (auto-pause), **1 Static Web App** (`<prefix>-ui`).
+- [x] Resource names start with `sdd-<class>-g<N>` (e.g. `sdd-3a-g3-api`, `sdd-3a-g3-api-db`).
+- [x] Images in **GitHub Container Registry**.
+- [x] Pipeline signs in as the **group's managed identity** `sdd-<class>-g<N>-github` (OIDC; created by the professor).
+- [x] Config only through environment variables and secrets; nothing changed manually after setup.
+- [x] Initial setup scripted (Azure CLI) or IaC (Bicep/Terraform; IaC earns credit).
+- [x] CI never touches the Azure database.
+- [x] No other Azure services, no other cloud, no Render/Vercel/Railway/Heroku.
 
 ## CI/CD (GitHub Actions)
 
-- [ ] **On every PR and push:** lint, format check, tests with coverage (**fail below 70%** on core logic of each service), image build. Recommended: `pip-audit` / `npm audit` / Bandit / CodeQL.
-- [ ] **On merge to `main`:** push images tagged with commit SHA, deploy services and UI only if CI passed, apply migrations, check `/health` after deploy and fail if not 200 in time.
-- [ ] Credited extras: IaC, release/tagging scheme, zero-downtime (blue-green or canary with Container Apps revisions), smoke/E2E test against the deployed URL.
+- [x] **On every PR and push:** lint, format check, tests with coverage (**fail below 70%** on core logic of each service), image build. Recommended: `pip-audit` / `npm audit` / Bandit / CodeQL.
+- [x] **On merge to `main`:** push images tagged with commit SHA, deploy services and UI only if CI passed, apply migrations, check `/health` after deploy and fail if not 200 in time.
+- [ ] Credited extras: IaC, release/tagging scheme, zero-downtime (blue-green or canary with Container Apps revisions), smoke/E2E test against the deployed URL. Done: IaC, release tags, live smoke test. Not done: zero-downtime (planned in #60).
 
 ## Monitoring and reliability
 
-- [ ] Request logs queryable in the Container Apps environment's **Log Analytics** workspace (INFO level, no request bodies).
-- [ ] Dashboard: request count, error rate, response time (saved queries, Workbook or portal dashboard).
-- [ ] One **SLO** with the query that measures it.
-- [ ] **Partial failure:** with one service (or an external API) down, the other keeps working; the affected flow fails with a timeout and a clear message.
+- [x] Request logs queryable in the Container Apps environment's **Log Analytics** workspace (INFO level, no request bodies).
+- [x] Dashboard: request count, error rate, response time (saved queries, Workbook or portal dashboard).
+- [x] One **SLO** with the query that measures it.
+- [x] **Partial failure:** with one service (or an external API) down, the other keeps working; the affected flow fails with a timeout and a clear message.
 
 ## Documentation
 
-- [ ] `README.md`: what it does, live URL, architecture diagram (matching the deployment), run locally, run tests, reproduce Azure setup, team with GitHub usernames.
-- [ ] `docs/decisions.md`: 4–6 decision records (context, decision, alternatives, consequences): architecture, storage, deployment/pipeline, monitoring, and more.
-- [ ] `docs/data-model.md`: entities and relationships (diagram), matching the migrations.
-- [ ] `docs/scrum/`: Definition of Done and one file per sprint.
-- [ ] `AI_USAGE.md`: one row per significant AI-assisted piece of work (including workflows, Dockerfiles, IaC).
+- [x] `README.md`: what it does, live URL, architecture diagram (matching the deployment), run locally, run tests, reproduce Azure setup, team with GitHub usernames.
+- [x] `docs/decisions.md`: 4–6 decision records (context, decision, alternatives, consequences): architecture, storage, deployment/pipeline, monitoring, and more. Records 1–5 cover the required areas; 6–9 were added later for product decisions.
+- [x] `docs/data-model.md`: entities and relationships (diagram), matching the migrations.
+- [x] `docs/scrum/`: Definition of Done and one file per sprint.
+- [x] `AI_USAGE.md`: one row per significant AI-assisted piece of work (including workflows, Dockerfiles, IaC).
 
 ## Sprint Review (10 min + 5 min questions)
 
